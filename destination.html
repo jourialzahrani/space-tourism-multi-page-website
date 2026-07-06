@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>Frontend Mentor | Space tourism website</title>
+  </head>
+  <body
+    class="bg-dark bg-[url('/assets/destination/background-destination-mobile.jpg')] tablet:bg-[url('/assets/destination/background-destination-tablet.jpg')] desktop:bg-[url('/assets/destination/background-destination-desktop.jpg')] bg-cover bg-no-repeat bg-center min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="flex items-center justify-between px-6 py-8 tablet:px-10 desktop:px-16"
+    >
+      <img
+        src="./assets/shared/logo.svg"
+        alt="Space tourism logo"
+        class="w-10 h-10"
+      />
+      <ul
+        class="hidden tablet:flex gap-8 font-condensed uppercase text-white tracking-[2px] text-sm"
+      >
+        <li>
+          <a
+            href="index.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">00</span>Home</a
+          >
+        </li>
+        <li>
+          <a href="destination.html" class="pb-9 border-b-2 border-white"
+            ><span class="font-bold mr-2">01</span>Destination</a
+          >
+        </li>
+        <li>
+          <a
+            href="crew.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">02</span>Crew</a
+          >
+        </li>
+        <li>
+          <a
+            href="technology.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">03</span>Technology</a
+          >
+        </li>
+      </ul>
+      <button class="hamburger-btn tablet:hidden" aria-label="Open menu">
+        <svg width="24" height="21" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#D0D6F9" fill-rule="evenodd">
+            <path d="M0 0h24v3H0zM0 9h24v3H0zM0 18h24v3H0z" />
+          </g>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white/10 backdrop-blur-2xl tablet:hidden"
+      hidden
+    >
+      <div class="flex justify-end p-6">
+        <button class="close-btn" aria-label="Close menu">
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#0B0D17" fill-rule="evenodd">
+              <path
+                d="m1.4 0-1.4 1.4 7.1 7.1-7.1 7.1 1.4 1.4 7.1-7.1 7.1 7.1 1.4-1.4-7.1-7.1 7.1-7.1-1.4-1.4-7.1 7.1z"
+              />
+            </g>
+          </svg>
+        </button>
+      </div>
+      <ul
+        class="flex flex-col gap-8 px-8 font-condensed uppercase text-dark tracking-[2px] text-sm"
+      >
+        <li>
+          <a href="index.html"><span class="font-bold mr-2">00</span>Home</a>
+        </li>
+        <li>
+          <a href="destination.html"
+            ><span class="font-bold mr-2">01</span>Destination</a
+          >
+        </li>
+        <li>
+          <a href="crew.html"><span class="font-bold mr-2">02</span>Crew</a>
+        </li>
+        <li>
+          <a href="technology.html"
+            ><span class="font-bold mr-2">03</span>Technology</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <main class="px-6 py-8 tablet:px-10 desktop:px-16">
+      <h1
+        class="font-condensed uppercase tracking-[3px] text-white text-center tablet:text-left"
+      >
+        <span class="font-bold text-white/50 mr-4">01</span>Pick your
+        destination
+      </h1>
+
+      <!-- Tabs -->
+      <div
+        class="tabs flex justify-center gap-6 my-8 tablet:justify-start"
+        role="tablist"
+      >
+        <button
+          class="tab font-condensed uppercase tracking-widest text-lg w-16 h-16 rounded-full border border-white/40 flex items-center justify-center text-white aria-selected:bg-white aria-selected:text-dark hover:border-white transition-colors"
+          data-target="moon"
+          role="tab"
+          aria-selected="true"
+        >
+          Moon
+        </button>
+        <button
+          class="tab font-condensed uppercase tracking-widest text-lg w-16 h-16 rounded-full border border-white/40 flex items-center justify-center text-white aria-selected:bg-white aria-selected:text-dark hover:border-white transition-colors"
+          data-target="mars"
+          role="tab"
+          aria-selected="false"
+        >
+          Mars
+        </button>
+        <button
+          class="tab font-condensed uppercase tracking-widest text-lg w-16 h-16 rounded-full border border-white/40 flex items-center justify-center text-white aria-selected:bg-white aria-selected:text-dark hover:border-white transition-colors"
+          data-target="europa"
+          role="tab"
+          aria-selected="false"
+        >
+          Europa
+        </button>
+        <button
+          class="tab font-condensed uppercase tracking-widest text-lg w-16 h-16 rounded-full border border-white/40 flex items-center justify-center text-white aria-selected:bg-white aria-selected:text-dark hover:border-white transition-colors"
+          data-target="titan"
+          role="tab"
+          aria-selected="false"
+        >
+          Titan
+        </button>
+      </div>
+
+      <!-- Panel: Moon -->
+      <section
+        class="destination-panel flex flex-col items-center text-center gap-8 tablet:flex-row tablet:text-left tablet:items-center tablet:gap-16 tablet:mt-8"
+        id="moon"
+        data-panel
+      >
+        <picture>
+          <source
+            srcset="./assets/destination/image-moon.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/destination/image-moon.png"
+            alt="The Moon"
+            class="w-[150px] tablet:w-[300px] desktop:w-[445px]"
+          />
+        </picture>
+        <div
+          class="destination-info flex flex-col items-center text-center tablet:items-start tablet:text-left max-w-[450px]"
+        >
+          <h2 class="font-serif text-white text-[56px] tablet:text-[80px]">
+            Moon
+          </h2>
+          <p class="font-sans text-light-blue leading-relaxed">
+            See our planet as you've never seen it before. A perfect relaxing
+            trip away to help regain perspective and come back refreshed. While
+            you're there, take in some history by visiting the Luna 2 and Apollo
+            11 landing sites.
+          </p>
+          <div
+            class="stats flex flex-col gap-6 mt-8 pt-8 border-t border-white/20 tablet:flex-row tablet:gap-12 w-full"
+          >
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Avg. distance</span
+              >
+              <strong class="font-serif text-white text-2xl">384,400 km</strong>
+            </div>
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Est. travel time</span
+              >
+              <strong class="font-serif text-white text-2xl">3 days</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Mars -->
+      <section
+        class="destination-panel flex flex-col items-center text-center gap-8 tablet:flex-row tablet:text-left tablet:items-center tablet:gap-16 tablet:mt-8"
+        id="mars"
+        data-panel
+        hidden
+      >
+        <picture>
+          <source
+            srcset="./assets/destination/image-mars.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/destination/image-mars.png"
+            alt="Mars"
+            class="w-[150px] tablet:w-[300px] desktop:w-[445px]"
+          />
+        </picture>
+        <div
+          class="destination-info flex flex-col items-center text-center tablet:items-start tablet:text-left max-w-[450px]"
+        >
+          <h2 class="font-serif text-white text-[56px] tablet:text-[80px]">
+            Mars
+          </h2>
+          <p class="font-sans text-light-blue leading-relaxed">
+            Don't forget to pack your hiking boots. You'll need them to tackle
+            Olympus Mons, the tallest planetary mountain in our solar system.
+            It's two and a half times the size of Everest!
+          </p>
+          <div
+            class="stats flex flex-col gap-6 mt-8 pt-8 border-t border-white/20 tablet:flex-row tablet:gap-12 w-full"
+          >
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Avg. distance</span
+              >
+              <strong class="font-serif text-white text-2xl"
+                >225 mil. km</strong
+              >
+            </div>
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Est. travel time</span
+              >
+              <strong class="font-serif text-white text-2xl">9 months</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Europa -->
+      <section
+        class="destination-panel flex flex-col items-center text-center gap-8 tablet:flex-row tablet:text-left tablet:items-center tablet:gap-16 tablet:mt-8"
+        id="europa"
+        data-panel
+        hidden
+      >
+        <picture>
+          <source
+            srcset="./assets/destination/image-europa.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/destination/image-europa.png"
+            alt="Europa"
+            class="w-[150px] tablet:w-[300px] desktop:w-[445px]"
+          />
+        </picture>
+        <div
+          class="destination-info flex flex-col items-center text-center tablet:items-start tablet:text-left max-w-[450px]"
+        >
+          <h2 class="font-serif text-white text-[56px] tablet:text-[80px]">
+            Europa
+          </h2>
+          <p class="font-sans text-light-blue leading-relaxed">
+            The smallest of the four Galilean moons orbiting Jupiter, Europa is
+            a winter lover's dream. With an icy surface, it's perfect for a bit
+            of ice skating, curling, hockey, or simple relaxation in your snug
+            wintery cabin.
+          </p>
+          <div
+            class="stats flex flex-col gap-6 mt-8 pt-8 border-t border-white/20 tablet:flex-row tablet:gap-12 w-full"
+          >
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Avg. distance</span
+              >
+              <strong class="font-serif text-white text-2xl"
+                >628 mil. km</strong
+              >
+            </div>
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Est. travel time</span
+              >
+              <strong class="font-serif text-white text-2xl">3 years</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Titan -->
+      <section
+        class="destination-panel flex flex-col items-center text-center gap-8 tablet:flex-row tablet:text-left tablet:items-center tablet:gap-16 tablet:mt-8"
+        id="titan"
+        data-panel
+        hidden
+      >
+        <picture>
+          <source
+            srcset="./assets/destination/image-titan.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/destination/image-titan.png"
+            alt="Titan"
+            class="w-[150px] tablet:w-[300px] desktop:w-[445px]"
+          />
+        </picture>
+        <div
+          class="destination-info flex flex-col items-center text-center tablet:items-start tablet:text-left max-w-[450px]"
+        >
+          <h2 class="font-serif text-white text-[56px] tablet:text-[80px]">
+            Titan
+          </h2>
+          <p class="font-sans text-light-blue leading-relaxed">
+            The only moon known to have a dense atmosphere other than Earth,
+            Titan is a home away from home (just a few hundred degrees colder!).
+            As a bonus, you get striking views of the Rings of Saturn.
+          </p>
+          <div
+            class="stats flex flex-col gap-6 mt-8 pt-8 border-t border-white/20 tablet:flex-row tablet:gap-12 w-full"
+          >
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Avg. distance</span
+              >
+              <strong class="font-serif text-white text-2xl"
+                >1.6 bil. km</strong
+              >
+            </div>
+            <div>
+              <span
+                class="font-condensed uppercase tracking-wide text-light-blue text-sm block"
+                >Est. travel time</span
+              >
+              <strong class="font-serif text-white text-2xl">7 years</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

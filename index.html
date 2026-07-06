@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>Frontend Mentor | Space tourism website</title>
+  </head>
+  <body
+    class="bg-dark bg-[url('/assets/home/background-home-mobile.jpg')] tablet:bg-[url('/assets/home/background-home-tablet.jpg')] desktop:bg-[url('/assets/home/background-home-desktop.jpg')] bg-cover bg-no-repeat bg-center min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="flex items-center justify-between px-6 py-8 tablet:px-10 desktop:px-16"
+    >
+      <img
+        src="./assets/shared/logo.svg"
+        alt="Space tourism logo"
+        class="w-10 h-10"
+      />
+      <ul
+        class="hidden tablet:flex gap-8 font-condensed uppercase text-white tracking-[2px] text-sm"
+      >
+        <li>
+          <a href="index.html" class="pb-9 border-b-2 border-white"
+            ><span class="font-bold mr-2">00</span>Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="destination.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">01</span>Destination</a
+          >
+        </li>
+        <li>
+          <a
+            href="crew.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">02</span>Crew</a
+          >
+        </li>
+        <li>
+          <a
+            href="technology.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">03</span>Technology</a
+          >
+        </li>
+      </ul>
+      <button class="hamburger-btn tablet:hidden" aria-label="Open menu">
+        <svg width="24" height="21" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#D0D6F9" fill-rule="evenodd">
+            <path d="M0 0h24v3H0zM0 9h24v3H0zM0 18h24v3H0z" />
+          </g>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white/10 backdrop-blur-2xl tablet:hidden"
+      hidden
+    >
+      <div class="flex justify-end p-6">
+        <button class="close-btn" aria-label="Close menu">
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#0B0D17" fill-rule="evenodd">
+              <path
+                d="m1.4 0-1.4 1.4 7.1 7.1-7.1 7.1 1.4 1.4 7.1-7.1 7.1 7.1 1.4-1.4-7.1-7.1 7.1-7.1-1.4-1.4-7.1 7.1z"
+              />
+            </g>
+          </svg>
+        </button>
+      </div>
+      <ul
+        class="flex flex-col gap-8 px-8 font-condensed uppercase text-dark tracking-[2px] text-sm"
+      >
+        <li>
+          <a href="index.html"><span class="font-bold mr-2">00</span>Home</a>
+        </li>
+        <li>
+          <a href="destination.html"
+            ><span class="font-bold mr-2">01</span>Destination</a
+          >
+        </li>
+        <li>
+          <a href="crew.html"><span class="font-bold mr-2">02</span>Crew</a>
+        </li>
+        <li>
+          <a href="technology.html"
+            ><span class="font-bold mr-2">03</span>Technology</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <main
+      class="flex flex-col items-center text-center gap-16 px-6 py-12 tablet:flex-row tablet:text-left tablet:justify-between tablet:items-center tablet:px-10 tablet:py-16 desktop:px-24"
+    >
+      <div class="max-w-[450px] flex flex-col gap-4">
+        <p class="font-sans text-light-blue text-base tablet:text-lg">
+          So, you want to travel to
+        </p>
+        <h1
+          class="font-serif text-white text-[80px] leading-none tablet:text-[125px] desktop:text-[150px]"
+        >
+          Space
+        </h1>
+        <p class="font-sans text-light-blue text-base leading-relaxed">
+          Let's face it; if you want to go to space, you might as well genuinely
+          go to outer space and not hover kind of on the edge of it. Well sit
+          back, and relax because we'll give you a truly out of this world
+          experience!
+        </p>
+      </div>
+
+      <a
+        href="destination.html"
+        class="font-serif text-dark text-xl bg-white rounded-full w-[150px] h-[150px] flex items-center justify-center tablet:w-[242px] tablet:h-[242px] tablet:text-2xl hover:bg-light-blue transition-colors"
+      >
+        Explore
+      </a>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

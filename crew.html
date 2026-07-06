@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>Frontend Mentor | Space tourism website</title>
+  </head>
+  <body
+    class="bg-dark bg-[url('/assets/crew/background-crew-mobile.jpg')] tablet:bg-[url('/assets/crew/background-crew-tablet.jpg')] desktop:bg-[url('/assets/crew/background-crew-desktop.jpg')] bg-cover bg-no-repeat bg-center min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="flex items-center justify-between px-6 py-8 tablet:px-10 desktop:px-16"
+    >
+      <img
+        src="./assets/shared/logo.svg"
+        alt="Space tourism logo"
+        class="w-10 h-10"
+      />
+      <ul
+        class="hidden tablet:flex gap-8 font-condensed uppercase text-white tracking-[2px] text-sm"
+      >
+        <li>
+          <a
+            href="index.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">00</span>Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="destination.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">01</span>Destination</a
+          >
+        </li>
+        <li>
+          <a href="crew.html" class="pb-9 border-b-2 border-white"
+            ><span class="font-bold mr-2">02</span>Crew</a
+          >
+        </li>
+        <li>
+          <a
+            href="technology.html"
+            class="pb-9 hover:border-b-2 hover:border-white/50"
+            ><span class="font-bold mr-2">03</span>Technology</a
+          >
+        </li>
+      </ul>
+      <button class="hamburger-btn tablet:hidden" aria-label="Open menu">
+        <svg width="24" height="21" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#D0D6F9" fill-rule="evenodd">
+            <path d="M0 0h24v3H0zM0 9h24v3H0zM0 18h24v3H0z" />
+          </g>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white/10 backdrop-blur-2xl tablet:hidden"
+      hidden
+    >
+      <div class="flex justify-end p-6">
+        <button class="close-btn" aria-label="Close menu">
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#0B0D17" fill-rule="evenodd">
+              <path
+                d="m1.4 0-1.4 1.4 7.1 7.1-7.1 7.1 1.4 1.4 7.1-7.1 7.1 7.1 1.4-1.4-7.1-7.1 7.1-7.1-1.4-1.4-7.1 7.1z"
+              />
+            </g>
+          </svg>
+        </button>
+      </div>
+      <ul
+        class="flex flex-col gap-8 px-8 font-condensed uppercase text-dark tracking-[2px] text-sm"
+      >
+        <li>
+          <a href="index.html"><span class="font-bold mr-2">00</span>Home</a>
+        </li>
+        <li>
+          <a href="destination.html"
+            ><span class="font-bold mr-2">01</span>Destination</a
+          >
+        </li>
+        <li>
+          <a href="crew.html"><span class="font-bold mr-2">02</span>Crew</a>
+        </li>
+        <li>
+          <a href="technology.html"
+            ><span class="font-bold mr-2">03</span>Technology</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <main
+      class="px-6 py-8 flex flex-col items-center text-center gap-8 tablet:px-10 tablet:text-left desktop:px-16"
+    >
+      <h1 class="font-condensed uppercase tracking-[3px] text-white">
+        <span class="font-bold text-white/50 mr-4">02</span>Meet your crew
+      </h1>
+
+      <!-- Panel: Commander -->
+      <section
+        class="crew-panel flex flex-col items-center text-center gap-6 tablet:flex-row-reverse tablet:items-end tablet:text-left tablet:justify-center tablet:gap-16 tablet:w-full"
+        id="commander"
+        data-panel
+      >
+        <picture>
+          <source
+            srcset="./assets/crew/image-douglas-hurley.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/crew/image-douglas-hurley.png"
+            alt="Douglas Hurley"
+            class="w-[250px] tablet:w-[350px] desktop:w-[500px] border-b border-white/20"
+          />
+        </picture>
+        <div class="crew-info flex flex-col gap-2 max-w-[450px]">
+          <h2
+            class="font-condensed uppercase text-white/50 text-xl tablet:text-2xl"
+          >
+            Commander
+          </h2>
+          <h3 class="font-serif text-white text-3xl tablet:text-4xl">
+            Douglas Hurley
+          </h3>
+          <p class="font-sans text-light-blue leading-relaxed mt-2">
+            Douglas Gerald Hurley is an American engineer, former Marine Corps
+            pilot and former NASA astronaut. He launched into space for the
+            third time as commander of Crew Dragon Demo-2.
+          </p>
+        </div>
+      </section>
+
+      <!-- Panel: Mission Specialist -->
+      <section
+        class="crew-panel flex flex-col items-center text-center gap-6 tablet:flex-row-reverse tablet:items-end tablet:text-left tablet:justify-center tablet:gap-16 tablet:w-full"
+        id="specialist"
+        data-panel
+        hidden
+      >
+        <picture>
+          <source
+            srcset="./assets/crew/image-mark-shuttleworth.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/crew/image-mark-shuttleworth.png"
+            alt="Mark Shuttleworth"
+            class="w-[250px] tablet:w-[350px] desktop:w-[500px] border-b border-white/20"
+          />
+        </picture>
+        <div class="crew-info flex flex-col gap-2 max-w-[450px]">
+          <h2
+            class="font-condensed uppercase text-white/50 text-xl tablet:text-2xl"
+          >
+            Mission Specialist
+          </h2>
+          <h3 class="font-serif text-white text-3xl tablet:text-4xl">
+            Mark Shuttleworth
+          </h3>
+          <p class="font-sans text-light-blue leading-relaxed mt-2">
+            Mark Richard Shuttleworth is the founder and CEO of Canonical, the
+            company behind the Linux-based Ubuntu operating system. Shuttleworth
+            became the first South African to travel to space as a space
+            tourist.
+          </p>
+        </div>
+      </section>
+
+      <!-- Panel: Pilot -->
+      <section
+        class="crew-panel flex flex-col items-center text-center gap-6 tablet:flex-row-reverse tablet:items-end tablet:text-left tablet:justify-center tablet:gap-16 tablet:w-full"
+        id="pilot"
+        data-panel
+        hidden
+      >
+        <picture>
+          <source
+            srcset="./assets/crew/image-victor-glover.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/crew/image-victor-glover.png"
+            alt="Victor Glover"
+            class="w-[250px] tablet:w-[350px] desktop:w-[500px] border-b border-white/20"
+          />
+        </picture>
+        <div class="crew-info flex flex-col gap-2 max-w-[450px]">
+          <h2
+            class="font-condensed uppercase text-white/50 text-xl tablet:text-2xl"
+          >
+            Pilot
+          </h2>
+          <h3 class="font-serif text-white text-3xl tablet:text-4xl">
+            Victor Glover
+          </h3>
+          <p class="font-sans text-light-blue leading-relaxed mt-2">
+            Pilot on the first operational flight of the SpaceX Crew Dragon to
+            the International Space Station. Glover is a commander in the U.S.
+            Navy where he pilots an F/A-18. He was a crew member of Expedition
+            64, and served as a station systems flight engineer.
+          </p>
+        </div>
+      </section>
+
+      <!-- Panel: Flight Engineer -->
+      <section
+        class="crew-panel flex flex-col items-center text-center gap-6 tablet:flex-row-reverse tablet:items-end tablet:text-left tablet:justify-center tablet:gap-16 tablet:w-full"
+        id="engineer"
+        data-panel
+        hidden
+      >
+        <picture>
+          <source
+            srcset="./assets/crew/image-anousheh-ansari.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/crew/image-anousheh-ansari.png"
+            alt="Anousheh Ansari"
+            class="w-[250px] tablet:w-[350px] desktop:w-[500px] border-b border-white/20"
+          />
+        </picture>
+        <div class="crew-info flex flex-col gap-2 max-w-[450px]">
+          <h2
+            class="font-condensed uppercase text-white/50 text-xl tablet:text-2xl"
+          >
+            Flight Engineer
+          </h2>
+          <h3 class="font-serif text-white text-3xl tablet:text-4xl">
+            Anousheh Ansari
+          </h3>
+          <p class="font-sans text-light-blue leading-relaxed mt-2">
+            Anousheh Ansari is an Iranian American engineer and co-founder of
+            Prodea Systems. Ansari was the fourth self-funded space tourist, the
+            first self-funded woman to fly to the ISS, and the first Iranian in
+            space.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tabs (dots) -->
+      <div class="tabs flex gap-4" role="tablist">
+        <button
+          class="tab w-4 h-4 rounded-full bg-white/25 aria-selected:bg-white hover:bg-white/50 transition-colors"
+          data-target="commander"
+          role="tab"
+          aria-selected="true"
+        >
+          <span class="sr-only">Douglas Hurley</span>
+        </button>
+        <button
+          class="tab w-4 h-4 rounded-full bg-white/25 aria-selected:bg-white hover:bg-white/50 transition-colors"
+          data-target="specialist"
+          role="tab"
+          aria-selected="false"
+        >
+          <span class="sr-only">Mark Shuttleworth</span>
+        </button>
+        <button
+          class="tab w-4 h-4 rounded-full bg-white/25 aria-selected:bg-white hover:bg-white/50 transition-colors"
+          data-target="pilot"
+          role="tab"
+          aria-selected="false"
+        >
+          <span class="sr-only">Victor Glover</span>
+        </button>
+        <button
+          class="tab w-4 h-4 rounded-full bg-white/25 aria-selected:bg-white hover:bg-white/50 transition-colors"
+          data-target="engineer"
+          role="tab"
+          aria-selected="false"
+        >
+          <span class="sr-only">Anousheh Ansari</span>
+        </button>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
