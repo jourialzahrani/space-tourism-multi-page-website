@@ -25,7 +25,7 @@ body {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
@@ -35,25 +35,50 @@ body {
 
 .animate-fade-in {
   opacity: 0;
-  animation: fadeInUp 0.8s ease-out forwards;
+  animation: fadeInUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* تأخير تدريجي بين العناصر (stagger) */
 .animate-delay-1 {
-  animation-delay: 0.15s;
+  animation-delay: 0.25s;
 }
 .animate-delay-2 {
-  animation-delay: 0.3s;
+  animation-delay: 0.5s;
 }
 .animate-delay-3 {
-  animation-delay: 0.45s;
+  animation-delay: 0.75s;
 }
 
-/* ===== انتقال سلس بين محتوى التابات ===== */
+/* ===== انتقال الصفحة عند الضغط على أي رابط ===== */
+body {
+  transition: opacity 0.35s ease;
+}
+body.page-exit {
+  opacity: 0;
+}
+
+/* ===== الصورة (الكوكب): تلاشي بسيط وسريع بس ===== */
 [data-panel] {
-  transition: opacity 0.35s ease-in-out;
+  transition: opacity 0.4s ease;
 }
-
 [data-panel].fade-out {
   opacity: 0;
+}
+
+/* ===== النص: يدخل من اليمين وأبطأ من الصورة ===== */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.destination-info,
+.crew-info,
+.technology-info {
+  animation: slideInFromRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
